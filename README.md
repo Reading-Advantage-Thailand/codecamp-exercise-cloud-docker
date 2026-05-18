@@ -23,19 +23,19 @@ Create a multi-stage Dockerfile:
 1. **Stage 1: deps** — Install dependencies
    - Use `node:20-alpine` as base
    - Copy `package.json` and `package-lock.json`
-   - Run `npm ci`
+   - Run `pnpm ci`
 
 2. **Stage 2: builder** — Build the app
    - Copy source code from the project
    - Copy `node_modules` from deps stage
-   - Run `npm run build`
+   - Run `pnpm build`
 
 3. **Stage 3: runner** — Production image
    - Use `node:20-alpine`
    - Set `NODE_ENV=production`
    - Copy the built `.next/` output and `public/` directory
    - Expose port 3000
-   - Set the start command: `npm start`
+   - Set the start command: `pnpm start`
 
 ### Step 2: Create docker-compose.yml (`docker-compose.yml`)
 
